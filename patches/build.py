@@ -18,6 +18,7 @@ LANGUAGES = {
     "ru": ("Русский", "data_ru", 26),
     "ja": ("日本語", "data_ja_prueba", 24),
     "zh": ("简体中文", "data_zh", 24),
+    "id": ("Bahasa Indonesia", "data_id", 26),
 }
 ROOT = Path(__file__).resolve().parent
 PLUGIN_NAME = "NION_AutoWrap"
@@ -58,6 +59,8 @@ def plugin_list(path, font_size):
 
 
 def readme(code, name, font_size):
+    if code == "id":
+        return "Patch Bahasa Indonesia — Velgard's Trial v0.3.3\n\nINSTALASI WINDOWS\n1. Pastikan versi game adalah v0.3.3.\n2. Cadangkan folder data dan js.\n3. Ekstrak isi ZIP ke folder yang berisi Game.exe.\n4. Setujui penggantian file.\n5. Mulai permainan baru.\n\nANDROID / JOIPLAY\nCadangkan folder data dan js. Gunakan ZArchiver untuk mengekstrak isi ZIP ke folder utama game. Setujui penggantian file dan mulai permainan baru.\n\nMENGHAPUS PATCH\nPulihkan folder data dan js dari cadangan.\n\nCATATAN\n- Patch hanya untuk v0.3.3.\n- Terjemahan otomatis mungkin mengandung kesalahan.\n- AutoWrap disertakan dan diaktifkan. Konfigurasi js/plugins.js akan diganti.\n- Jangan mencampur patch bahasa.\n- Jika menemukan kesalahan terjemahan, tata bahasa, atau teks yang keluar dari kotak dialog, laporkan beserta tangkapan layar.\n"
     plugin_note = "AutoWrap añadido por NION; incluido y activado en este parche."
     return f"""NION RPG Translator — Parche {name} ({code})
 Compatible únicamente con Velgard's Trial v0.3.3
@@ -102,11 +105,11 @@ Generado por NION RPG Translator.
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Crea 8 ZIP de traducciones v0.3.3")
+    parser = argparse.ArgumentParser(description="Crea ZIP de traducciones v0.3.3")
     parser.add_argument("--game", required=True, type=Path, help="carpeta raíz con Game.exe y js/plugins.js")
     parser.add_argument("--translations", required=True, type=Path, help="carpeta NION_6_IDIOMAS")
     parser.add_argument("--out", type=Path, help="carpeta de ZIP (predeterminado NION-RPG-TRANSLATOR-/parches_v0.3.3)")
-    parser.add_argument("--langs", default=",".join(LANGUAGES), help="idiomas: es,pt,de,fr,it,ru,ja,zh")
+    parser.add_argument("--langs", default="es,pt,de,fr,it,ru,ja,zh", help="idiomas: es,pt,de,fr,it,ru,ja,zh,id")
     args = parser.parse_args()
     game = args.game.resolve()
     translations = args.translations.resolve()
