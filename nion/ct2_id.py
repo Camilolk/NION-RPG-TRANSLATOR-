@@ -57,51 +57,15 @@ class IndonesianEngine(Engine):
                 result = re.sub(r'\bPengadilan\b', 'Ujian', result)
             if not source.startswith("-") and result.startswith("- "):
                 result = result[2:]
-            ending = re.search(r'[.!?…]+
-            # Remove exact doubled complete output only when source is not doubled.
             m = re.fullmatch(r'(.+[.!?])\s+\1', result)
             if m and not re.fullmatch(r'(.+[.!?])\s+\1', source):
                 result = m.group(1)
-            translated[i] = result
-        out = []
-        offset = 0
-        for plan in plans:
-            out.append(" ".join(translated[offset:offset+len(plan)]))
-            offset += len(plan)
-        return out
-, source)
-            if ending:
-                result = re.sub(r'[.!?…]+
-            # Remove exact doubled complete output only when source is not doubled.
-            m = re.fullmatch(r'(.+[.!?])\s+\1', result)
-            if m and not re.fullmatch(r'(.+[.!?])\s+\1', source):
-                result = m.group(1)
-            translated[i] = result
-        out = []
-        offset = 0
-        for plan in plans:
-            out.append(" ".join(translated[offset:offset+len(plan)]))
-            offset += len(plan)
-        return out
-, '', result) + ending.group()
-            elif not re.search(r'[.!?…]
-            # Remove exact doubled complete output only when source is not doubled.
-            m = re.fullmatch(r'(.+[.!?])\s+\1', result)
-            if m and not re.fullmatch(r'(.+[.!?])\s+\1', source):
-                result = m.group(1)
-            translated[i] = result
-        out = []
-        offset = 0
-        for plan in plans:
-            out.append(" ".join(translated[offset:offset+len(plan)]))
-            offset += len(plan)
-        return out
-, source):
-                result = result.rstrip('.!?…')
-            # Remove exact doubled complete output only when source is not doubled.
-            m = re.fullmatch(r'(.+[.!?])\s+\1', result)
-            if m and not re.fullmatch(r'(.+[.!?])\s+\1', source):
-                result = m.group(1)
+            ending = re.search(r'[.!?…]+$', source)
+            if result.strip():
+                if ending:
+                    result = result.rstrip('.!?…') + ending.group()
+                else:
+                    result = result.rstrip('.!?…')
             translated[i] = result
         out = []
         offset = 0
