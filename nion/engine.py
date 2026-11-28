@@ -507,6 +507,9 @@ def get_engine(name, key=None, url=None):
         return DeepLEngine(key)
     if name == "marian":
         return MarianEngine()
+    if name == "ct2-id":
+        from .ct2_id import IndonesianEngine
+        return IndonesianEngine()
     if name == "ct2-multi":
         from .ct2_multi import CT2MultiEngine
         return CT2MultiEngine()
