@@ -108,7 +108,7 @@ def _translate_resilient(engine, texts, src, tgt, log):
     try:
         return _translate_exact(engine, texts, src, tgt)
     except (EngineError, ValueError, RuntimeError) as error:
-        if engine.name != "ct2-multi":
+        if engine.name not in ("ct2-multi", "ct2-id"):
             raise
         if len(texts) == 1:
             log("  PENDIENTE por error CT2: %s | %s" %
@@ -162,7 +162,7 @@ def translate_pending(entries, memory, engine, src, tgt, log=print,
         seen_segments = set()
         prepared_texts = {text: normalize_names(text, glossary) for text in leftovers}
         for text in leftovers:
-            for _, core, _ in text_segments(prepared_texts[text], ()):
+            for _, core, _ in text_segments(prepared_texts[text], protected_terms if tgt == "id" else ()):
                 if core not in memory and core not in seen_segments:
                     seen_segments.add(core)
                     segments.append(core)
@@ -201,7 +201,7 @@ def translate_pending(entries, memory, engine, src, tgt, log=print,
             log("  trozos %d / %d" % (done, len(segments)))
         memory.save()
         for text in leftovers:
-            composed = compose_from_segments(prepared_texts[text], memory, ())
+            composed = compose_from_segments(prepared_texts[text], memory, protected_terms if tgt == "id" else ())
             if composed is not None:
                 memory.set(text, composed)
     memory.save()
