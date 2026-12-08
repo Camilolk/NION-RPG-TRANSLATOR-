@@ -1,0 +1,3 @@
+# Ren'Py V4 experimental
+
+Run python -m nion.renpy.pipeline SOURCE OUTPUT --memory MEMORY --strategy quality --src en --tgt es. Optional --glossary JSON maps source terms to desired target terms; --repair-limit defaults to 500 distinct repair attempts. Quality memory is namespaced by engine name, language pair, strategy, glossary and repair limit, not model binary hash. Report nion_quality_report.json counts heuristic flags and repairs; it is not a semantic audit. Numeric equality is conservative and can reject valid localized number formatting. Mission normalization is deliberately narrow. No game assets or models are included. Existing local V3 commits may conflict; preserve them before switching to this version.
