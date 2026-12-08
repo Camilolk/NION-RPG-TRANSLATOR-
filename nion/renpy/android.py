@@ -1,4 +1,4 @@
-﻿"""Android APK builder using the official RenPy SDK."""
+"""Android APK builder using the official RenPy SDK."""
 
 from pathlib import Path
 import argparse
@@ -7,6 +7,7 @@ import json
 import subprocess
 import time
 import zipfile
+from .apk_validator import validate_apk
 
 
 def build_apk(project, sdk, output, trusted=False):
@@ -43,6 +44,10 @@ def build_apk(project, sdk, output, trusted=False):
     config = json.loads(
         (project / "android.json").read_text(encoding="utf-8-sig")
     )
+
+    for field in ("name", "package", "version"):
+        if not isinstance(config.get(field), str) or not config[field].strip():
+            raise ValueError(f"Invalid Android configuration: {field}")
 
     output.mkdir(parents=True)
 
@@ -95,12 +100,20 @@ def build_apk(project, sdk, output, trusted=False):
         for chunk in iter(lambda: file.read(1048576), b""):
             digest.update(chunk)
 
+    validation = validate_apk(
+        apk,
+        sdk,
+        expected_package=config["package"]
+    )
+
     print("[3/3] Generating build report...", flush=True)
 
     report = {
         "name": config.get("name"),
         "package": config.get("package"),
-        "version": config.get("version"),
+        "version": validation["version"],
+        "configured_version": config.get("version"),
+        "validation": validation,
         "apk": str(apk),
         "bytes": apk.stat().st_size,
         "size_mib": round(apk.stat().st_size / 1048576, 2),
