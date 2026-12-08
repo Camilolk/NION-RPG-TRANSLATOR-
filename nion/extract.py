@@ -12,7 +12,7 @@ DB_FIELDS = {
     "Armors": ("description",),
     "Classes": (),
     "Enemies": (),
-    "Items": ("description",),
+    "Items": ("name", "description"),
     "Skills": ("description", "message1", "message2"),
     "States": ("message1", "message2", "message3", "message4"),
     "Weapons": ("description",),
