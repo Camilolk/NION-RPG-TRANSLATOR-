@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import re
 
 
@@ -41,6 +41,26 @@ def detect_renpy(game_path):
             ),
         })
 
+    translation_root = game / "tl"
+    languages = []
+
+    if translation_root.is_dir():
+        for folder in sorted(translation_root.iterdir()):
+            if not folder.is_dir():
+                continue
+
+            if folder.name.lower() in ("none", "__pycache__"):
+                continue
+
+            files = [
+                p for p in folder.rglob("*")
+                if p.is_file()
+                and p.suffix.lower() in (".rpy", ".rpyc")
+            ]
+
+            if files:
+                languages.append(folder.name)
+
     return {
         "engine": "renpy",
         "version": version,
@@ -48,5 +68,6 @@ def detect_renpy(game_path):
         "source_scripts": len(scripts),
         "compiled_scripts": len(compiled),
         "archives": archive_info,
-        "has_translations": (game / "tl").is_dir(),
+        "has_translations": bool(languages),
+        "languages": languages,
     }
